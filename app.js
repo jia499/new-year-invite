@@ -12,61 +12,156 @@ const submitBtn = document.getElementById('submitBtn');
 const formStatus = document.getElementById('formStatus');
 const backTopBtn = document.getElementById('backTopBtn');
 
-openEnvelopeBtn.addEventListener('click', () => {
+function openInvitation() {
+  if (!envelopeGate || !invitePage) return;
+
   envelopeGate.classList.add('fade-out');
   setTimeout(() => {
     envelopeGate.classList.add('hidden');
     invitePage.classList.remove('hidden');
+    invitePage.style.display = 'flex';
     window.scrollTo({ top: 0, behavior: 'instant' });
-  }, 450);
-});
+  }, 350);
+}
+
+if (openEnvelopeBtn) {
+  openEnvelopeBtn.addEventListener('click', openInvitation);
+}
+
+if (envelopeGate) {
+  envelopeGate.addEventListener('click', (e) => {
+    if (e.target === envelopeGate) openInvitation();
+  });
+}
 
 let isPlaying = false;
-musicBtn.addEventListener('click', async () => {
-  try {
-    if (!isPlaying) {
-      await bgAudio.play();
-      isPlaying = true;
-      musicDisc.classList.add('spinning');
-      musicLabel.textContent = 'PAUSE';
-    } else {
-      bgAudio.pause();
-      isPlaying = false;
-      musicDisc.classList.remove('spinning');
-      musicLabel.textContent = 'TAP FOR MUSIC';
+if (musicBtn && bgAudio) {
+  musicBtn.addEventListener('click', async () => {
+    try {
+      if (!isPlaying) {
+        await bgAudio.play();
+        isPlaying = true;
+        musicDisc?.classList.add('spinning');
+        if (musicLabel) musicLabel.textContent = 'PAUSE';
+      } else {
+        bgAudio.pause();
+        isPlaying = false;
+        musicDisc?.classList.remove('spinning');
+        if (musicLabel) musicLabel.textContent = 'TAP FOR MUSIC';
+      }
+    } catch {
+      if (formStatus) {
+        formStatus.textContent = 'Хөгжим тоглуулахын тулд repo-д music.mp3 файл нэмнэ үү.';
+      }
     }
-  } catch {
-    formStatus.textContent = 'Хөгжим тоглуулахын тулд repo-д music.mp3 файл нэмнэ үү.';
+  });
+}
+
+if (rsvpForm) {
+  rsvpForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const actionUrl = rsvpForm.getAttribute('action');
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'SENDING...';
+    }
+    if (formStatus) formStatus.textContent = '';
+
+    const formData = new FormData(rsvpForm);
+
+    try {
+      await fetch(actionUrl, {
+        method: 'POST',
+        mode: 'no-cors',
+        body: formData,
+      });
+
+      if (formStatus) {
+        formStatus.textContent = 'Баярлалаа! Таны мэдээлэл амжилттай бүртгэгдлээ.';
+      }
+      rsvpForm.reset();
+    } catch {
+      if (formStatus) {
+        formStatus.textContent = 'Илгээхэд алдаа гарлаа. Дахин оролдоно уу.';
+      }
+    } finally {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'RSVP HERE';
+      }
+    }
+  });
+}
+
+if (backTopBtn) {
+  backTopBtn.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+}
+
+/* Арын дэвсгэрийн алтлаг/ягаан оч хөдөлгөөн */
+const canvas = document.getElementById('sparkleCanvas');
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+if (canvas && !prefersReducedMotion) {
+  const ctx = canvas.getContext('2d');
+  let width = 0;
+  let height = 0;
+  let particles = [];
+
+  function createParticles() {
+    const count = Math.min(48, Math.max(24, Math.floor((width * height) / 24000)));
+    particles = Array.from({ length: count }, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      r: 0.9 + Math.random() * 2.2,
+      vy: 0.18 + Math.random() * 0.45,
+      vx: (Math.random() - 0.5) * 0.25,
+      phase: Math.random() * Math.PI * 2,
+      speed: 0.015 + Math.random() * 0.025,
+      gold: Math.random() > 0.45,
+    }));
   }
-});
 
-rsvpForm.addEventListener('submit', async (e) => {
-  e.preventDefault();
-
-  const actionUrl = rsvpForm.getAttribute('action');
-  submitBtn.disabled = true;
-  submitBtn.textContent = 'SENDING...';
-  formStatus.textContent = '';
-
-  const formData = new FormData(rsvpForm);
-
-  try {
-    await fetch(actionUrl, {
-      method: 'POST',
-      mode: 'no-cors',
-      body: formData,
-    });
-
-    formStatus.textContent = 'Баярлалаа! Таны мэдээлэл амжилттай бүртгэгдлээ.';
-    rsvpForm.reset();
-  } catch {
-    formStatus.textContent = 'Илгээхэд алдаа гарлаа. Дахин оролдоно уу.';
-  } finally {
-    submitBtn.disabled = false;
-    submitBtn.textContent = 'RSVP HERE';
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    width = window.innerWidth;
+    height = window.innerHeight;
+    canvas.width = width * dpr;
+    canvas.height = height * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    createParticles();
   }
-});
 
-backTopBtn.addEventListener('click', () => {
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-});
+  function draw() {
+    ctx.clearRect(0, 0, width, height);
+
+    for (const p of particles) {
+      p.y -= p.vy;
+      p.x += p.vx + Math.sin(p.phase) * 0.12;
+      p.phase += p.speed;
+
+      if (p.y < -12) {
+        p.y = height + 12;
+        p.x = Math.random() * width;
+      }
+      if (p.x < -12) p.x = width + 12;
+      if (p.x > width + 12) p.x = -12;
+
+      const alpha = 0.2 + ((Math.sin(p.phase) + 1) / 2) * 0.65;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = p.gold
+        ? `rgba(244, 215, 162, ${alpha})`
+        : `rgba(215, 165, 174, ${alpha})`;
+      ctx.fill();
+    }
+
+    requestAnimationFrame(draw);
+  }
+
+  resize();
+  window.addEventListener('resize', resize, { passive: true });
+  requestAnimationFrame(draw);
+}
