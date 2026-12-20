@@ -12,7 +12,6 @@ const submitBtn = document.getElementById('submitBtn');
 const formStatus = document.getElementById('formStatus');
 const backTopBtn = document.getElementById('backTopBtn');
 
-// Дугтуй нээх
 openEnvelopeBtn.addEventListener('click', () => {
   envelopeGate.classList.add('fade-out');
   setTimeout(() => {
@@ -22,7 +21,6 @@ openEnvelopeBtn.addEventListener('click', () => {
   }, 450);
 });
 
-// Хөгжим тоглуулах / зогсоох
 let isPlaying = false;
 musicBtn.addEventListener('click', async () => {
   try {
@@ -42,16 +40,10 @@ musicBtn.addEventListener('click', async () => {
   }
 });
 
-// RSVP илгээх (Formspree эсвэл өөрийн endpoint руу)
 rsvpForm.addEventListener('submit', async (e) => {
   e.preventDefault();
 
   const actionUrl = rsvpForm.getAttribute('action');
-  if (!actionUrl || actionUrl.includes('YOUR_FORMSPREE_ID')) {
-    formStatus.textContent = 'Эхлээд index.html дээрх YOUR_FORMSPREE_ID-г өөрийн Formspree ID-гаар солино уу.';
-    return;
-  }
-
   submitBtn.disabled = true;
   submitBtn.textContent = 'SENDING...';
   formStatus.textContent = '';
@@ -59,27 +51,22 @@ rsvpForm.addEventListener('submit', async (e) => {
   const formData = new FormData(rsvpForm);
 
   try {
-    const response = await fetch(actionUrl, {
+    await fetch(actionUrl, {
       method: 'POST',
+      mode: 'no-cors',
       body: formData,
-      headers: { Accept: 'application/json' },
     });
 
-    if (response.ok) {
-      formStatus.textContent = 'Баярлалаа! Таны мэдээлэл амжилттай илгээгдлээ.';
-      rsvpForm.reset();
-    } else {
-      formStatus.textContent = 'Илгээхэд алдаа гарлаа. Дахин оролдоно уу.';
-    }
+    formStatus.textContent = 'Баярлалаа! Таны мэдээлэл амжилттай бүртгэгдлээ.';
+    rsvpForm.reset();
   } catch {
-    formStatus.textContent = 'Сүлжээний алдаа гарлаа.';
+    formStatus.textContent = 'Илгээхэд алдаа гарлаа. Дахин оролдоно уу.';
   } finally {
     submitBtn.disabled = false;
     submitBtn.textContent = 'RSVP HERE';
   }
 });
 
-// Дээш буцах
 backTopBtn.addEventListener('click', () => {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 });
