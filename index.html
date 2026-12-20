@@ -17,7 +17,7 @@
     <button class="envelope-btn" id="openEnvelopeBtn" aria-label="Урилга нээх">
       <div class="envelope-flap"></div>
       <div class="envelope-body">
-        <span class="envelope-title">YOU ARE<br>INVITED</span>
+        <span class="envelope-title"><br></span>
       </div>
       <div class="tassel"></div>
     </button>
@@ -32,7 +32,6 @@
       <span class="disc" id="musicDisc">♫</span>
       <span id="musicLabel">TAP FOR MUSIC</span>
     </button>
-    <!-- Өөрийн mp3 файлыг repo-д music.mp3 нэрээр нэмбэл шууд тоглоно -->
     <audio id="bgAudio" src="music.mp3" loop preload="none"></audio>
 
     <!-- 1. Торгомсог урилгын карт -->
@@ -78,24 +77,29 @@
       <div class="damask-box">
         <p class="section-eyebrow">VENUE</p>
         <h2>GRAND BALLROOM</h2>
-        <p class="venue-address">БҮГД НАЙРАМДАХ СОЛОНГОС УЛС<br>Төв ордон</p>
+        <p class="venue-address">Бүгд Найрамдах Солонгос улс , Сөүл хот<br>Төв талбай</p>
         <a
           class="underline-link"
           target="_blank"
           rel="noopener"
-          href="https://maps.google.com/?q=Seoulcity+Square+SouthKorea"
+          href="https://maps.google.com/?q=SeoulCity+Square+SouthKorea"
         >
           MAPS
         </a>
       </div>
     </section>
 
-    <!-- 4. RSVP маягт (Нэр, Овог, Улс, Фэйсбүүк хаяг -> Танд ирнэ) -->
+    <!-- 4. RSVP маягт -->
     <section class="rsvp-section reveal" id="rsvp">
       <p class="rsvp-script">RSVP</p>
-      <p class="rsvp-deadline">by December 25th</p>
+      <p class="rsvp-deadline">by December 27th</p>
 
-      <form id="rsvpForm" class="rsvp-form" action="https://formspree.io/f/YOUR_FORMSPREE_ID" method="POST">
+      <form
+        id="rsvpForm"
+        class="rsvp-form"
+        action="https://script.google.com/macros/s/AKfycbyqky6qTKK-3exeTHtT7gKNtAmNBx9LI-h77pwBWK0NP11cs3tEV3zksgo7MbdgcWBS_g/exec"
+        method="POST"
+      >
         <label>
           Овог *
           <input type="text" name="last_name" required placeholder="Жишээ: Бат" />
@@ -116,57 +120,4 @@
           <input type="text" name="facebook" required placeholder="https://facebook.com/username" />
         </label>
 
-        <div class="attendance-group">
-          <span class="group-label">Оролцох уу? *</span>
-          <div class="choice-row">
-            <label class="choice-pill">
-              <input type="radio" name="attendance" value="Тийм, заавал очно" checked />
-              <span>Тийм, заавал очно</span>
-            </label>
-            <label class="choice-pill">
-              <input type="radio" name="attendance" value="Харамсалтай нь амжихгүй" />
-              <span>Амжихгүй</span>
-            </label>
-          </div>
-        </div>
-
-        <label>
-          Хамт ирэх хүний тоо (өөрийгөө оруулаад)
-          <input type="number" name="guests" min="1" max="10" value="1" />
-        </label>
-
-        <button type="submit" class="submit-btn" id="submitBtn">RSVP HERE</button>
-        <p class="form-status" id="formStatus" role="status"></p>
-      </form>
-    </section>
-
-    <!-- 5. Бэлгийн санаа -->
-    <section class="gift-section reveal">
-      <div class="damask-box compact">
-        <p class="section-eyebrow">GIFT IDEAS</p>
-        <p class="gift-copy">Таны хүрэлцэн ирэх нь хамгийн том бэлэг. Хэрэв бэлэг барих бол доорх санаануудаас хараарай.</p>
-        <a class="underline-link" href="#rsvp">MY WISHLIST</a>
-      </div>
-
-      <div class="polaroid-strip">
-        <div class="polaroid"><span>2029</span></div>
-        <div class="polaroid tilted"><span>CHEERS</span></div>
-        <div class="polaroid"><span>2030</span></div>
-      </div>
-    </section>
-
-    <!-- 6. Төгсгөлийн талархал -->
-    <footer class="thankyou-section reveal">
-      <div class="thankyou-card">
-        <p class="thankyou-script">Thank you!</p>
-        <p class="thankyou-copy">Шинэ оноо хамтдаа угтаж буйд баярлалаа.</p>
-        <p class="thankyou-sign">SEE YOU AT MIDNIGHT</p>
-        <div class="tassel small"></div>
-      </div>
-      <button class="back-top-btn" id="backTopBtn">&lt; go back</button>
-    </footer>
-  </main>
-
-  <script src="app.js"></script>
-</body>
-</html>
+        <div
