@@ -35,7 +35,6 @@ body {
   display: none;
 }
 
-/* Нээлтийн дугтуй */
 .envelope-gate {
   min-height: 100vh;
   display: flex;
@@ -135,7 +134,6 @@ body {
   50% { opacity: 1; }
 }
 
-/* Үндсэн хуудас */
 .invite-page {
   max-width: 480px;
   margin: 0 auto;
@@ -184,7 +182,6 @@ body {
   to { transform: rotate(360deg); }
 }
 
-/* Торгомсог карт */
 .hero-card {
   position: relative;
   padding-bottom: 24px;
@@ -294,7 +291,6 @@ body {
   border-radius: 2px;
 }
 
-/* Ticket / Save the Date */
 .ticket-section {
   background: linear-gradient(160deg, #c9969f 0%, #9b606b 100%);
   border-radius: 14px;
@@ -362,7 +358,6 @@ body {
   color: var(--burgundy-dark);
 }
 
-/* Damask boxes */
 .damask-box {
   background:
     linear-gradient(rgba(54, 10, 18, 0.88), rgba(54, 10, 18, 0.92)),
@@ -407,7 +402,6 @@ body {
   letter-spacing: 0.28em;
 }
 
-/* RSVP Form */
 .rsvp-section {
   background: rgba(73, 14, 24, 0.55);
   border: 1px solid rgba(197, 140, 150, 0.28);
@@ -513,7 +507,6 @@ body {
   color: var(--cream);
 }
 
-/* Polaroid strip */
 .polaroid-strip {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -537,7 +530,6 @@ body {
   transform: rotate(-3deg);
 }
 
-/* Thank you */
 .thankyou-card {
   background: linear-gradient(160deg, #6d1826 0%, #370911 100%);
   border: 1px solid rgba(197, 140, 150, 0.45);
