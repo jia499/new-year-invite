@@ -35,23 +35,85 @@ if (envelopeGate) {
 }
 
 let isPlaying = false;
+let audioCtx = null;
+let chimeTimer = null;
+
+function stopSoftChime() {
+  if (chimeTimer) {
+    clearInterval(chimeTimer);
+    chimeTimer = null;
+  }
+}
+
+function playSoftChime() {
+  stopSoftChime();
+
+  const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+  if (!AudioContextClass) return;
+
+  if (!audioCtx) {
+    audioCtx = new AudioContextClass();
+  }
+  if (audioCtx.state === 'suspended') {
+    audioCtx.resume();
+  }
+
+  const notes = [523.25, 659.25, 783.99, 1046.5];
+  let step = 0;
+
+  const triggerNote = () => {
+    if (!isPlaying || !audioCtx) return;
+
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(notes[step % notes.length], now);
+
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.exponentialRampToValueAtTime(0.04, now + 0.08);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.4);
+
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+
+    osc.start(now);
+    osc.stop(now + 1.5);
+    step += 1;
+  };
+
+  triggerNote();
+  chimeTimer = setInterval(triggerNote, 1300);
+}
+
 if (musicBtn && bgAudio) {
   musicBtn.addEventListener('click', async () => {
     try {
       if (!isPlaying) {
-        await bgAudio.play();
         isPlaying = true;
         musicDisc?.classList.add('spinning');
         if (musicLabel) musicLabel.textContent = 'PAUSE';
+
+        try {
+          await bgAudio.play();
+        } catch {
+          playSoftChime();
+        }
       } else {
-        bgAudio.pause();
         isPlaying = false;
+        bgAudio.pause();
+        stopSoftChime();
         musicDisc?.classList.remove('spinning');
         if (musicLabel) musicLabel.textContent = 'TAP FOR MUSIC';
       }
     } catch {
+      isPlaying = false;
+      stopSoftChime();
+      musicDisc?.classList.remove('spinning');
+      if (musicLabel) musicLabel.textContent = 'TAP FOR MUSIC';
       if (formStatus) {
-        formStatus.textContent = 'Хөгжим тоглуулахын тулд repo-д music.mp3 файл нэмнэ үү.';
+        formStatus.textContent = 'Хөгжим эхлүүлэхэд алдаа гарлаа.';
       }
     }
   });
