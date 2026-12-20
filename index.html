@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Шинэ жилийн үдэшлэг — Урилга</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Great+Vibes&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Нээлтийн дугтуй -->
+  <div class="envelope-gate" id="envelopeGate">
+    <p class="dress-code-top">dress code:<br><span>lace & velvet, no exceptions</span></p>
+
+    <button class="envelope-btn" id="openEnvelopeBtn" aria-label="Урилга нээх">
+      <div class="envelope-flap"></div>
+      <div class="envelope-body">
+        <span class="envelope-title">YOU ARE<br>INVITED</span>
+      </div>
+      <div class="tassel"></div>
+    </button>
+
+    <p class="tap-hint" id="tapHint">TAP TO OPEN</p>
+  </div>
+
+  <!-- Үндсэн урилгын хуудас -->
+  <main class="invite-page hidden" id="invitePage">
+    <!-- Хөгжмийн товч -->
+    <button class="music-toggle" id="musicBtn" aria-label="Хөгжим асаах/унтраах">
+      <span class="disc" id="musicDisc">♫</span>
+      <span id="musicLabel">TAP FOR MUSIC</span>
+    </button>
+    <!-- Өөрийн mp3 файлыг repo-д music.mp3 нэрээр нэмбэл шууд тоглоно -->
+    <audio id="bgAudio" src="music.mp3" loop preload="none"></audio>
+
+    <!-- 1. Торгомсог урилгын карт -->
+    <section class="hero-card reveal">
+      <div class="lace-frame">
+        <div class="card-inner">
+          <p class="small-caps">NEW YEAR’S EVE</p>
+          <h1 class="script-year">Twenty<br><span>Twenty-Seven</span></h1>
+          <p class="join-text">бидэнтэй хамт угтахаар<br>урьж байна</p>
+          <p class="host-name">GALA NIGHT</p>
+          <p class="sub-note">2029 → 2030</p>
+        </div>
+      </div>
+
+      <div class="candles-decor" aria-hidden="true">
+        <div class="candle"><span class="flame"></span><i class="ribbon"></i></div>
+        <div class="candle tall"><span class="flame"></span><i class="ribbon"></i></div>
+        <div class="candle"><span class="flame"></span><i class="ribbon"></i></div>
+      </div>
+    </section>
+
+    <!-- 2. Save the Date -->
+    <section class="ticket-section reveal">
+      <div class="ticket-card">
+        <p class="ticket-label">SAVE THE DATE</p>
+        <p class="ticket-date">12.27.2029</p>
+        <p class="ticket-time">AT 9:00 PM</p>
+        <a
+          class="outline-btn"
+          target="_blank"
+          rel="noopener"
+          href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=New+Year+Eve+Party&dates=20261231T130000Z/20270101T040000Z&details=Lace+and+velvet+dress+code"
+        >
+          ADD TO CALENDAR
+        </a>
+      </div>
+      <p class="wax-seal" aria-hidden="true">NY</p>
+      <p class="attire-note">Cocktail attire with lace or velvet preferred.</p>
+    </section>
+
+    <!-- 3. Байршил -->
+    <section class="venue-section reveal">
+      <div class="damask-box">
+        <p class="section-eyebrow">VENUE</p>
+        <h2>GRAND BALLROOM</h2>
+        <p class="venue-address">БҮГД НАЙРАМДАХ СОЛОНГОС УЛС<br>Төв ордон</p>
+        <a
+          class="underline-link"
+          target="_blank"
+          rel="noopener"
+          href="https://maps.google.com/?q=Seoulcity+Square+SouthKorea"
+        >
+          MAPS
+        </a>
+      </div>
+    </section>
+
+    <!-- 4. RSVP маягт (Нэр, Овог, Улс, Фэйсбүүк хаяг -> Танд ирнэ) -->
+    <section class="rsvp-section reveal" id="rsvp">
+      <p class="rsvp-script">RSVP</p>
+      <p class="rsvp-deadline">by December 25th</p>
+
+      <form id="rsvpForm" class="rsvp-form" action="https://formspree.io/f/YOUR_FORMSPREE_ID" method="POST">
+        <label>
+          Овог *
+          <input type="text" name="last_name" required placeholder="Жишээ: Бат" />
+        </label>
+
+        <label>
+          Нэр *
+          <input type="text" name="first_name" required placeholder="Жишээ: Тэмүүлэн" />
+        </label>
+
+        <label>
+          Улс *
+          <input type="text" name="country" required placeholder="Жишээ: Монгол / South Korea / USA" />
+        </label>
+
+        <label>
+          Facebook хаяг (линк эсвэл нэр) *
+          <input type="text" name="facebook" required placeholder="https://facebook.com/username" />
+        </label>
+
+        <div class="attendance-group">
+          <span class="group-label">Оролцох уу? *</span>
+          <div class="choice-row">
+            <label class="choice-pill">
+              <input type="radio" name="attendance" value="Тийм, заавал очно" checked />
+              <span>Тийм, заавал очно</span>
+            </label>
+            <label class="choice-pill">
+              <input type="radio" name="attendance" value="Харамсалтай нь амжихгүй" />
+              <span>Амжихгүй</span>
+            </label>
+          </div>
+        </div>
+
+        <label>
+          Хамт ирэх хүний тоо (өөрийгөө оруулаад)
+          <input type="number" name="guests" min="1" max="10" value="1" />
+        </label>
+
+        <button type="submit" class="submit-btn" id="submitBtn">RSVP HERE</button>
+        <p class="form-status" id="formStatus" role="status"></p>
+      </form>
+    </section>
+
+    <!-- 5. Бэлгийн санаа -->
+    <section class="gift-section reveal">
+      <div class="damask-box compact">
+        <p class="section-eyebrow">GIFT IDEAS</p>
+        <p class="gift-copy">Таны хүрэлцэн ирэх нь хамгийн том бэлэг. Хэрэв бэлэг барих бол доорх санаануудаас хараарай.</p>
+        <a class="underline-link" href="#rsvp">MY WISHLIST</a>
+      </div>
+
+      <div class="polaroid-strip">
+        <div class="polaroid"><span>2029</span></div>
+        <div class="polaroid tilted"><span>CHEERS</span></div>
+        <div class="polaroid"><span>2030</span></div>
+      </div>
+    </section>
+
+    <!-- 6. Төгсгөлийн талархал -->
+    <footer class="thankyou-section reveal">
+      <div class="thankyou-card">
+        <p class="thankyou-script">Thank you!</p>
+        <p class="thankyou-copy">Шинэ оноо хамтдаа угтаж буйд баярлалаа.</p>
+        <p class="thankyou-sign">SEE YOU AT MIDNIGHT</p>
+        <div class="tassel small"></div>
+      </div>
+      <button class="back-top-btn" id="backTopBtn">&lt; go back</button>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
